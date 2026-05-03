@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>إدارة المخزون | ميلو</title>
+    <style>
+        :root { --primary: #002b24; --accent: #004d40; }
+        * { -webkit-user-select: none; user-select: none; }
+        input { -webkit-user-select: text; user-select: text; }
+        body { font-family: 'Segoe UI', sans-serif; background: #f4f7f6; padding: 20px; }
+        .card { background: white; padding: 25px; border-radius: 15px; max-width: 800px; margin: auto; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .input-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px; }
+        input { padding: 12px; border: 1px solid #ddd; border-radius: 8px; outline: none; }
+        .btn { background: var(--primary); color: white; border: none; padding: 12px; border-radius: 8px; cursor: pointer; width: 100%; font-weight: bold; }
+        #toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--primary); color: white; padding: 12px 30px; border-radius: 50px; display: none; }
+        table { width: 100%; margin-top: 20px; border-collapse: collapse; }
+        th, td { padding: 12px; border-bottom: 1px solid #eee; text-align: right; }
+    </style>
+</head>
+<body>
+    <div id="toast">تم الحفظ</div>
+    <div class="card">
+        <a href="index.html" style="text-decoration:none; color:var(--accent); font-weight:bold;">← العودة</a>
+        <h2 style="margin: 20px 0; color:var(--primary);">إضافة للمخزون</h2>
+        <div class="input-grid">
+            <input type="text" id="pBarcode" placeholder="الباركود">
+            <input type="text" id="pName" placeholder="اسم المنتج">
+            <input type="number" id="pPrice" placeholder="السعر">
+            <input type="date" id="pDate">
+        </div>
+        <button class="btn" onclick="save()">حفظ المنتج</button>
+        <table>
+            <thead><tr><th>الباركود</th><th>الاسم</th><th>السعر</th><th>حذف</th></tr></thead>
+            <tbody id="invTable"></tbody>
+        </table>
+    </div>
+
+    <script>
+        let products = JSON.parse(localStorage.getItem('milo_inventory')) || [];
+        function showToast() {
+            document.getElementById('toast').style.display = 'block';
+            setTimeout(() => { document.getElementById('toast').style.display = 'none'; }, 2000);
+        }
+        function save() {
+            const b = document.getElementById('pBarcode').value;
+            const n = document.getElementById('pName').value;
+            const p = document.getElementById('pPrice').value;
+            if(b && n && p) {
+                products.push({ id: Date.now(), barcode: b.trim(), name: n.trim(), price: parseFloat(p) });
+                localStorage.setItem('milo_inventory', JSON.stringify(products));
+                location.reload();
+            }
+        }
+        function render() {
+            document.getElementById('invTable').innerHTML = products.map(p => `
+                <tr><td>${p.barcode}</td><td>${p.name}</td><td>${p.price.toFixed(2)}</td>
+                <td><button onclick="del(${p.id})" style="color:red; border:none; background:none; cursor:pointer;">حذف</button></td></tr>
+            `).join('');
+        }
+        function del(id) {
+            products = products.filter(x => x.id !== id);
+            localStorage.setItem('milo_inventory', JSON.stringify(products));
+            render();
+        }
+        render();
+    </script>
+</body>
+</html>

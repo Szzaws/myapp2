@@ -1,0 +1,25 @@
+/* الألوان الأساسية كما طلبت */
+:root { --primary: #002b24; --accent: #004d40; --white: #ffffff; }
+
+/* إعدادات الصفحات */
+.page { display: none; height: 100%; flex-direction: column; }
+.page.active { display: flex; }
+
+/* شريط التنقل الجانبي */
+.side-nav { width: 70px; background: var(--primary); display: flex; flex-direction: column; align-items: center; padding: 20px 0; gap: 20px; }
+.nav-btn { background: none; border: none; color: #fff; font-size: 1.5rem; cursor: pointer; opacity: 0.6; }
+.nav-btn.active { opacity: 1; }
+
+/* جدول المخزون */
+.inv-table { width: 100%; border-collapse: collapse; margin-top: 20px; background: #fff; }
+.inv-table th, .inv-table td { padding: 15px; border-bottom: 1px solid #eee; text-align: right; }
+.inv-table th { background: #f8f9fa; color: var(--primary); }
+
+/* النافذة المنبثقة (Modal) */
+.modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: none; justify-content: center; align-items: center; }
+.modal-content { background: #fff; padding: 30px; border-radius: 12px; width: 450px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+.form-grid input { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 6px; }
+
+/* أزرار الأكشن */
+.btn-add { background: var(--primary); color: #fff; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; }
+.btn-save { background: var(--accent); color: #fff; border: none; padding: 12px 25px; border-radius: 6px; cursor: pointer; }
